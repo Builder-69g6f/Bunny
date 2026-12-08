@@ -20,11 +20,11 @@ public partial class App : Application
                 using var prompt = typeof(App).Assembly.GetManifestResourceStream("Bunny.App.Prompts.formatter-user-v11.txt")
                     ?? throw new IOException("Formatter prompt is missing.");
                 var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(prompt));
-                if (hash != "298EE692525CA9E3986676F1EEA4D48FAC6085CDCD404EA8EFE9D31145448C7A")
+                if (hash != "075CB1FF8FB4343F640C89CA06745A718AB05F29470F19B8503F6CEF494615E4")
                     throw new IOException("Formatter prompt differs from the tested version.");
                 var combinedHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
                     System.Text.Encoding.UTF8.GetBytes(TranscriptionInstructions.Prompt)));
-                if (combinedHash != "D6633DE36902D81FCB4C693A6968D291120F64519B42C6A8AE918A90C4560CF3")
+                if (combinedHash != "672FC9169B0919536B1695311900C19B2149589B19DE75ED590E2D0F59ACDF34")
                     throw new IOException("Gemini audio prompt differs from the tested version.");
                 new Bunny.Core.AppSettings().Validate();
                 using var logo = GetResourceStream(new Uri("pack://application:,,,/Bunny.App;component/Assets/bunny-logo.png"))?.Stream
