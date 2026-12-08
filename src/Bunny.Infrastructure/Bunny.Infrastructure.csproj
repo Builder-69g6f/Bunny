@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts/gemini-audio-dictation-v6.txt" />
+    <EmbeddedResource Include="Prompts/transcription-verbatim-v2.txt" />
+    <ProjectReference Include="../Bunny.Core/Bunny.Core.csproj" />
+  </ItemGroup>
+</Project>

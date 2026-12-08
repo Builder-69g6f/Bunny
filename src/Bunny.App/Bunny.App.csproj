@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.10</Version>
+    <Product>Bunny</Product>
+    <Description>Bunny for Windows</Description>
+    <Company>Builder-69g6f</Company>
+    <ApplicationIcon>Assets/bunny.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts/formatter-user-v11.txt" />
+    <Resource Include="Assets/bunny-logo.png" />
+    <Resource Include="Assets/bunny.ico" />
+    <InternalsVisibleTo Include="Bunny.WindowsChecks" />
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+    <ProjectReference Include="../Bunny.Core/Bunny.Core.csproj" />
+    <ProjectReference Include="../Bunny.Infrastructure/Bunny.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

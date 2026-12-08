@@ -1,0 +1,3 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+ <BitmapImage x:Key="BunnyLogo" UriSource="pack://application:,,,/Bunny.App;component/Assets/bunny-logo.png" DecodePixelWidth="224" CacheOption="OnLoad" po:Freeze="True"/>
+</ResourceDictionary>

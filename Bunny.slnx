@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bunny.App/Bunny.App.csproj" />
+    <Project Path="src/Bunny.Core/Bunny.Core.csproj" />
+    <Project Path="src/Bunny.Infrastructure/Bunny.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bunny.Tests/Bunny.Tests.csproj" />
+    <Project Path="tests/Bunny.WindowsChecks/Bunny.WindowsChecks.csproj" />
+  </Folder>
+</Solution>

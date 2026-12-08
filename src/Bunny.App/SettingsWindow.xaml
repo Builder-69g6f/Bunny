@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Bunny.App.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" xmlns:core="clr-namespace:Bunny.Core;assembly=Bunny.Core" Title="Bunny settings" Width="1040" Height="720" MinWidth="820" MinHeight="560" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}" FontFamily="Inter, Segoe UI" FontSize="14" WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Icon="Assets/bunny.ico">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="56" CornerRadius="20" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/PreferencesTheme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="ReadingText" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+        <Setter Property="FontSize" Value="16" /><Setter Property="LineHeight" Value="26" /><Setter Property="Foreground" Value="{DynamicResource Ink}" />
+      </Style>
+      <DataTemplate x:Key="ShortcutEntryTemplate">
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="14,16">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Action}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="14" />
+            <Border Grid.Column="1" Background="{DynamicResource SubtleSurface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="5" Padding="8,5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,14,0">
+              <TextBlock Text="{Binding Keybinding}" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas" FontSize="12" />
+            </Border>
+            <TextBlock Grid.Column="2" Text="{Binding Scope}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" FontSize="12" LineHeight="19" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+      </DataTemplate>
+      <DataTemplate x:Key="FaqEntryTemplate">
+        <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Margin="0,0,0,12" Padding="12,10">
+          <Expander IsExpanded="{Binding Open, Mode=OneWay}" HorizontalContentAlignment="Stretch" Foreground="{DynamicResource Ink}">
+            <Expander.Header><TextBlock Text="{Binding Question}" TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold" Margin="4,4,12,4" /></Expander.Header>
+            <TextBlock Text="{Binding Answer}" TextWrapping="Wrap" FontSize="14" LineHeight="23" Foreground="{DynamicResource Muted}" Margin="30,12,16,10" />
+          </Expander>
+        </Border>
+      </DataTemplate>
+      <Style x:Key="ShortcutTableHeading" TargetType="Border"><Setter Property="Background" Value="{DynamicResource SubtleSurface}" /><Setter Property="Padding" Value="14,12" /></Style>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Border CornerRadius="20" BorderBrush="{DynamicResource Line}" BorderThickness="1" Background="{DynamicResource Canvas}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="222" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource SidebarSurface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" CornerRadius="20,0,0,20">
+        <Grid Margin="16,68,16,26">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Margin="10,0,0,0" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Width="58" Height="58" Background="Transparent" HorizontalAlignment="Left">
+              <Image Source="{StaticResource BunnyLogo}" Stretch="Uniform" Margin="2" AutomationProperties.Name="Bunny logo" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="Bunny" FontSize="20" FontWeight="SemiBold" />
+              <TextBlock Text="Voice, made simple." FontSize="10" Foreground="{DynamicResource Muted}" Margin="0,6,0,0" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" Text="PREFERENCES" Foreground="{DynamicResource Muted}" FontSize="10" FontWeight="SemiBold" Margin="12,0,0,16" />
+          <ListBox x:Name="Sidebar" Grid.Row="2" BorderThickness="0" Background="Transparent" SelectedIndex="0" SelectionChanged="SectionChanged" ItemContainerStyle="{StaticResource NavigationItem}" AutomationProperties.Name="Settings sections" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <ListBoxItem Content="How to Use" />
+            <ListBoxItem Content="General" />
+            <ListBoxItem Content="Keyboard" />
+            <ListBoxItem Content="Audio" />
+            <ListBoxItem Content="API keys" />
+            <ListBoxItem Content="Storage" />
+            <ListBoxItem Content="Dictation Toolkit" />
+            <ListBoxItem Content="FAQ" />
+            <ListBoxItem Content="About" />
+          </ListBox>
+          <StackPanel Grid.Row="3" Margin="12,0,0,10">
+            <Button x:Name="SidebarUpdateButton" Content="Update available" Click="SidebarUpdateClicked" Visibility="Collapsed" Margin="0,0,0,16" />
+            <TextBlock Text="Bunny for Windows" FontSize="12" Foreground="{DynamicResource Muted}" />
+            <TextBlock Text="Your voice. Your words." FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,6,0,0" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="64" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Margin="35,0,16,0">
+          <TextBlock Text="Bunny settings" FontSize="12" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button Content="−" FontSize="20" ToolTip="Minimize" AutomationProperties.Name="Minimize Settings" Click="MinimizeClicked" BorderThickness="0" Background="Transparent" Padding="12,4" />
+            <Button x:Name="MaximizeButton" Content="□" FontSize="18" ToolTip="Maximize Settings" AutomationProperties.Name="Maximize Settings" Click="MaximizeClicked" BorderThickness="0" Background="Transparent" Padding="12,4" />
+            <Button Content="×" FontSize="20" ToolTip="Close to background" AutomationProperties.Name="Close Settings to background" Click="CloseSettingsClicked" BorderThickness="0" Background="Transparent" Padding="12,4" Margin="0" />
+          </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="1" Margin="44,16,40,28">
+          <TextBlock x:Name="PageTitle" Text="General" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock x:Name="PageSubtitle" Text="Make Bunny feel at home." Style="{StaticResource Hint}" />
+        </StackPanel>
+        <ScrollViewer x:Name="SettingsScroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="44,0,32,0" Padding="0,0,8,0" CanContentScroll="False">
+          <Grid>
+            <StackPanel x:Name="GeneralPage">
+              <TextBlock Text="Appearance" Style="{StaticResource SectionLabel}" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="Theme" />
+                  <ComboBox x:Name="AppearanceCombo" Margin="0,10,0,0" AutomationProperties.Name="Appearance theme" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="Startup" Style="{StaticResource SectionLabel}" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <CheckBox x:Name="StartupCheck" Content="Launch at sign-in" ToolTip="{Binding Text, ElementName=StartupStatusText}" />
+                  <TextBlock Text="Ready in the background when you need it." Style="{StaticResource Hint}" />
+                  <TextBlock x:Name="StartupStatusText" Visibility="Collapsed" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="Settings window" Style="{StaticResource SectionLabel}" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <CheckBox x:Name="SettingsMaximizedCheck" Content="Open Settings maximized" />
+                  <TextBlock Text="Off opens the compact view. This preference applies next time you open Settings." Style="{StaticResource Hint}" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+            <StackPanel x:Name="KeyboardPage" Visibility="Collapsed">
+              <TextBlock Text="Activation shortcut" Style="{StaticResource SectionLabel}" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <DockPanel>
+                    <Button x:Name="CaptureButton" DockPanel.Dock="Right" Content="Change shortcut" Click="CaptureClicked" Margin="14,0,0,0" />
+                    <TextBox x:Name="ShortcutText" IsReadOnly="True" FontSize="20" FontWeight="Medium" AutomationProperties.Name="Configured shortcut" />
+                  </DockPanel>
+                  <TextBlock x:Name="ShortcutHint" Style="{StaticResource Hint}" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="Two ways to dictate" Style="{StaticResource SectionLabel}" />
+              <StackPanel Margin="0,0,0,22">
+                <StackPanel>
+                  <TextBlock Text="•  Hold to dictate" FontWeight="Medium" />
+                  <TextBlock Text="Hold your shortcut while speaking. Release to finish." Style="{StaticResource Hint}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Margin="0,0,0,22">
+                <StackPanel>
+                  <TextBlock Text="•  Double-tap to keep Bunny open" FontWeight="Medium" />
+                  <TextBlock Text="Double-tap to start, then press again to finish." Style="{StaticResource Hint}" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock Text="Esc cancels your session. Ctrl + B + , opens or hides Settings. Ctrl + Q quits Bunny." Style="{StaticResource Hint}" />
+              <TextBlock Text="Choose a dedicated key or chord Windows can detect. Fn is hardware-controlled on many keyboards and may not be reported to Windows." Style="{StaticResource Hint}" Margin="0,12,0,20" />
+            </StackPanel>
+            <StackPanel x:Name="AudioPage" Visibility="Collapsed">
+              <TextBlock Text="Input device" Style="{StaticResource SectionLabel}" />
+              <DockPanel Margin="0,0,0,10">
+                <Button x:Name="RefreshMicrophonesButton" DockPanel.Dock="Right" Content="Refresh" Click="RefreshMicrophonesClicked" Margin="12,0,0,0" />
+                <ComboBox x:Name="MicrophoneCombo" DisplayMemberPath="Name" AutomationProperties.Name="Recording microphone" />
+              </DockPanel>
+              <TextBlock Text="Your selected input will be used for the next recording." Style="{StaticResource Hint}" Margin="0,0,0,26" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <DockPanel>
+                    <Button x:Name="MicrophoneTestButton" DockPanel.Dock="Right" Content="Test microphone" Click="MicrophoneTestClicked" Margin="16,0,0,0" />
+                    <TextBlock x:Name="MicrophoneStateText" Text="Your microphone is resting" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" />
+                  </DockPanel>
+                  <TextBlock x:Name="MicrophoneStateHint" Text="Speak to check your input level. No audio is saved or sent anywhere." Style="{StaticResource Hint}" />
+                  <ProgressBar x:Name="MicrophoneTestLevel" Minimum="0" Maximum="1" Height="6" Margin="0,24,0,4" Foreground="{DynamicResource Accent}" Background="{DynamicResource Line}" BorderThickness="0" AutomationProperties.Name="Microphone test input level" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="The check stops after 20 seconds, or when you leave Audio or close Settings." Style="{StaticResource Hint}" />
+            </StackPanel>
+            <StackPanel x:Name="ProvidersPage" Visibility="Collapsed">
+              <TextBlock Text="Your API keys" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="Add either key, or both. Each provider uses one key for the entire dictation. Saved keys are encrypted on disk for your Windows account." Style="{StaticResource Hint}" Margin="0,0,0,20" />
+              <Label Content="Google Gemini API key" Target="{Binding ElementName=GeminiApiKeyInput}" Padding="0,0,0,8" />
+              <PasswordBox x:Name="GeminiApiKeyInput" AutomationProperties.Name="Google Gemini API key" Margin="0,0,0,20" />
+
+              <Label Content="OpenAI API key" Target="{Binding ElementName=OpenAIApiKeyInput}" Padding="0,0,0,8" />
+              <PasswordBox x:Name="OpenAIApiKeyInput" AutomationProperties.Name="OpenAI API key" Margin="0,0,0,20" />
+
+              <TextBlock x:Name="CredentialStatusText" Style="{StaticResource Hint}" Margin="0,0,0,20" />
+              <TextBlock Text="Preferred provider" Style="{StaticResource SectionLabel}" />
+              <ComboBox x:Name="ThirdPartyCombo" AutomationProperties.Name="Preferred provider when both keys are saved" />
+              <TextBlock Text="Gemini is first by default. If your preferred provider fails, Bunny immediately tries the other configured provider. Your preference is used again for each new dictation." Style="{StaticResource Hint}" Margin="0,10,0,16" />
+              <WrapPanel><Button x:Name="ForgetCredentialsButton" Content="Forget saved keys" Click="ForgetCredentialsClicked" /></WrapPanel>
+              <TextBlock Text="Leave a key blank to keep the saved key. Keys save when you leave their field or press Enter. Dictation sends audio and text directly to configured providers. Cancellation cannot undo uploads already sent." Style="{StaticResource Hint}" Margin="0,12,0,16" />
+            </StackPanel>
+            <StackPanel x:Name="StoragePage" Visibility="Collapsed">
+              <TextBlock Text="Session history" Style="{StaticResource SectionLabel}" />
+              <CheckBox x:Name="SaveHistoryCheck" Content="Save session history" />
+              <TextBlock Text="Off by default for new profiles. Enable before dictating to keep recordings, outputs and session details for later retrieval. When off, Bunny uses unencrypted temporary files and attempts to delete them after processing. Cleanup failures can leave files behind; Bunny retries during idle maintenance. Older saved history is not deleted immediately." Style="{StaticResource Hint}" Margin="0,10,0,24" />
+              <TextBlock Text="Delete saved sessions after" Style="{StaticResource SectionLabel}" />
+              <ComboBox x:Name="RetentionCombo" AutomationProperties.Name="Session history retention">
+                <ComboBoxItem Content="30 days" /><ComboBoxItem Content="3 months" /><ComboBoxItem Content="6 months" />
+              </ComboBox>
+              <TextBlock Text="Deletion is attempted at startup and during idle maintenance. Only eligible, completed Bunny-owned history is removed. Locked or damaged files can remain; deletion is not secure erasure." Style="{StaticResource Hint}" Margin="0,8,0,24" />
+              <TextBlock Text="Saved on this computer" Style="{StaticResource SectionLabel}" />
+              <TextBlock x:Name="SessionsText" TextWrapping="Wrap" Style="{StaticResource Hint}" />
+              <WrapPanel Margin="0,14,0,24"><Button Content="Open folder" Click="OpenStorageClicked" /></WrapPanel>
+              <TextBlock Text="In each session" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="&#8226;  Your original audio and final formatted words.&#10;&#10;&#8226;  OpenAI sessions also keep their intermediate transcript.&#10;&#10;&#8226;  Timing, provider, usage and delivery details.&#10;&#10;&#8226;  Escape cancels and attempts local session cleanup; it cannot retract sent uploads." TextWrapping="Wrap" Style="{StaticResource Hint}" />
+              <TextBlock x:Name="LatestSessionText" Style="{StaticResource Hint}" Margin="0,20,0,10" />
+              <Button x:Name="OpenSessionButton" Content="Open latest session" Click="OpenSessionClicked" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel x:Name="HelpPage" Visibility="Collapsed">
+              <TextBlock Text="Your voice. Your words." FontSize="20" FontWeight="SemiBold" Margin="0,0,0,20" />
+              <TextBlock x:Name="HowToStepsText" Text="1. Add a Gemini or OpenAI API key in API keys. You can use either, or choose a preference when both are saved.&#10;&#10;2. Click an editable text field. Password fields are excluded for your privacy.&#10;&#10;3. Hold Right Ctrl and speak, then release to finish. Or double-tap Right Ctrl to start and tap once to stop. Change your dictation key in Keyboard.&#10;&#10;4. Bunny processes your audio and inserts the formatted words in the original field. If the field changes, Bunny copies the output to your clipboard.&#10;&#10;5. Press Escape to cancel. Close Settings or the overlay to return to the background. Open Settings from the tray or hold Ctrl + B + comma." TextWrapping="Wrap" Style="{StaticResource ReadingText}" />
+              <Button Content="Set up API keys" Click="SetupProvidersClicked" HorizontalAlignment="Left" Margin="0,24,0,20" />
+              <TextBlock Text="Privacy" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="Bunny sends audio to your chosen provider only during dictation. It does not listen while idle. Keys are encrypted per Windows account. Local history can be disabled in Storage; that does not change your provider's own data policies. Gemini free quota depends on your account, region and current limits. OpenAI API access may incur charges." Style="{StaticResource ReadingText}" />
+            </StackPanel>
+            <StackPanel x:Name="ShortcutsPage" Visibility="Collapsed">
+              <TextBlock Text="Use your keyboard to control Bunny, and your voice to shape the text." Style="{StaticResource Hint}" Margin="0,0,0,24" />
+              <TextBlock Text="Dictation" Style="{StaticResource SectionLabel}" />
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Background="{DynamicResource Surface}" Margin="0,0,0,28" ClipToBounds="True">
+                <StackPanel><Border Style="{StaticResource ShortcutTableHeading}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="Command" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="1" Text="Keybinding" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="2" Text="When" FontWeight="SemiBold" FontSize="12" /></Grid></Border><ItemsControl x:Name="DictationShortcutsList" ItemTemplate="{StaticResource ShortcutEntryTemplate}" /></StackPanel>
+              </Border>
+              <TextBlock Text="App controls" Style="{StaticResource SectionLabel}" />
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Background="{DynamicResource Surface}" Margin="0,0,0,24" ClipToBounds="True">
+                <StackPanel><Border Style="{StaticResource ShortcutTableHeading}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="Command" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="1" Text="Keybinding" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="2" Text="When" FontWeight="SemiBold" FontSize="12" /></Grid></Border><ItemsControl x:Name="AppShortcutsList" ItemTemplate="{StaticResource ShortcutEntryTemplate}" /></StackPanel>
+              </Border>
+              <TextBlock Text="The dictation key is configurable in Keyboard. App shortcuts are fixed. Hold all three keys together for Ctrl + B + comma." Style="{StaticResource Hint}" Margin="0,0,0,20" />
+              <Border Height="1" Background="{DynamicResource Line}" Margin="0,8,0,28" />
+              <TextBlock Text="Speak your formatting" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <TextBlock Text="Say a command as you dictate. Bunny applies clear instructions to the layout and leaves the command words out of your finished text." Style="{StaticResource Hint}" Margin="0,0,0,24" />
+              <TextBlock Text="Lines, headings &amp; lists" Style="{StaticResource SectionLabel}" />
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Background="{DynamicResource Surface}" Margin="0,0,0,28" ClipToBounds="True">
+                <StackPanel><Border Style="{StaticResource ShortcutTableHeading}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="Format" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="1" Text="Say" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="2" Text="Result" FontWeight="SemiBold" FontSize="12" /></Grid></Border><ItemsControl x:Name="LayoutVoiceCommandsList" ItemTemplate="{StaticResource ShortcutEntryTemplate}" /></StackPanel>
+              </Border>
+              <TextBlock Text="Editing &amp; punctuation" Style="{StaticResource SectionLabel}" />
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Background="{DynamicResource Surface}" Margin="0,0,0,28" ClipToBounds="True">
+                <StackPanel><Border Style="{StaticResource ShortcutTableHeading}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="Format" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="1" Text="Say" FontWeight="SemiBold" FontSize="12" /><TextBlock Grid.Column="2" Text="Result" FontWeight="SemiBold" FontSize="12" /></Grid></Border><ItemsControl x:Name="EditingVoiceCommandsList" ItemTemplate="{StaticResource ShortcutEntryTemplate}" /></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="Try it aloud" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                  <TextBlock Text="Today's tasks. Make that into list. Bullet point, review my notes. Bullet point, send the email." Style="{StaticResource ReadingText}" />
+                  <Border Height="1" Background="{DynamicResource Line}" Margin="0,18,0,16" />
+                  <TextBlock Text="YOUR TEXT" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                  <TextBlock Text="Today's tasks.&#10;&#10;&#8226; Review my notes.&#10;&#10;&#8226; Send the email." FontSize="14" LineHeight="22" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="Natural phrases such as 'make a list of the following' are interpreted from context. Keep each item clear, and review the result." Style="{StaticResource Hint}" Margin="0,0,0,12" />
+              <TextBlock Text="To return to prose, say 'new paragraph' and clearly start your next sentence. 'End list here' is not an explicitly defined command in the current prompt." Style="{StaticResource Hint}" Margin="0,0,0,12" />
+              <TextBlock Text="Commands are applied only when clearly used for formatting. Quoted phrases and ambiguous instructions can stay as spoken text." Style="{StaticResource Hint}" Margin="0,0,0,20" />
+            </StackPanel>
+            <StackPanel x:Name="FaqPage" Visibility="Collapsed">
+              <TextBlock Text="A little help, when you need it." FontSize="22" FontWeight="SemiBold" Margin="0,0,0,10" />
+              <TextBlock Text="Start with what you saw. Processing errors, copied text and blocked insertion have different solutions." Style="{StaticResource Hint}" Margin="0,0,0,24" />
+              <TextBlock Text="Getting your words into the field" Style="{StaticResource SectionLabel}" />
+              <ItemsControl x:Name="DeliveryFaqList" ItemTemplate="{StaticResource FaqEntryTemplate}" Margin="0,0,0,16" />
+              <TextBlock Text="Audio &amp; results" Style="{StaticResource SectionLabel}" />
+              <ItemsControl x:Name="AudioFaqList" ItemTemplate="{StaticResource FaqEntryTemplate}" Margin="0,0,0,16" />
+              <TextBlock Text="Clipboard &amp; app controls" Style="{StaticResource SectionLabel}" />
+              <ItemsControl x:Name="ControlsFaqList" ItemTemplate="{StaticResource FaqEntryTemplate}" Margin="0,0,0,16" />
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,20,0,0" Margin="0,8,0,20">
+                <TextBlock Text="Need to report a problem? Include the destination app, what you expected and what happened. Never share API keys or private recordings in public issues." Style="{StaticResource Hint}" />
+              </Border>
+            </StackPanel>
+            <StackPanel x:Name="AboutPage" Visibility="Collapsed">
+              <Grid Margin="0,0,0,28">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="92" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Image Source="{StaticResource BunnyLogo}" Width="72" Height="72" HorizontalAlignment="Left" Stretch="Uniform" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="Bunny" FontSize="28" FontWeight="SemiBold" /><TextBlock x:Name="VersionText" Style="{StaticResource Hint}" Margin="0,8,0,0" /></StackPanel>
+              </Grid>
+              <TextBlock x:Name="AboutDescription" Text="A simple dictation app that uses your Gemini or OpenAI API key to turn speech into text and make everyday typing easier." Style="{StaticResource ReadingText}" Margin="0,0,0,32" />
+              <TextBlock x:Name="PathText" Visibility="Collapsed" />
+              <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,24" />
+              <TextBlock x:Name="UpdatesHeading" Text="Updates" Style="{StaticResource SectionLabel}" />
+              <TextBlock x:Name="UpdateStatusText" Text="Check for updates" Style="{StaticResource Hint}" />
+              <ProgressBar x:Name="UpdateProgress" Height="6" Minimum="0" Maximum="100" Visibility="Collapsed" Margin="0,16,0,16" />
+              <WrapPanel Margin="0,16,0,28"><Button x:Name="CheckUpdatesButton" Content="Check for updates" Click="CheckUpdatesClicked" /><Button x:Name="InstallUpdateButton" Content="Download and install" Click="InstallUpdateClicked" Visibility="Collapsed" /></WrapPanel>
+              <TextBlock Text="License" Style="{StaticResource SectionLabel}" />
+              <TextBlock x:Name="LicenseText" Text="MIT License&#10;Copyright 2026 Builder-69g6f" Style="{StaticResource Hint}" LineHeight="22" Margin="0,0,0,24" />
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="3" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="44,20,40,0" Padding="0,16,0,24">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusText" Text="" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Center" Margin="0" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Bunny.Core/Bunny.Core.csproj" />
+    <ProjectReference Include="../../src/Bunny.Infrastructure/Bunny.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
