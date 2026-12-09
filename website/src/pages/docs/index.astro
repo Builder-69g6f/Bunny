@@ -1,0 +1,18 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { docUrl } from '../../lib/site';
+const guides = [
+  { title: 'Get up and running', description: 'Install Bunny and try your first dictation.', slug: 'get-started' },
+  { title: 'Connect Google Gemini', description: 'Create a dedicated Bunny project and API key.', slug: 'google-gemini' },
+  { title: 'Connect OpenAI', description: 'Set up API billing and add your key.', slug: 'openai' },
+  { title: 'Use your voice as a tool', description: 'Shortcuts, line breaks, headings and lists.', slug: 'dictation-toolkit' },
+  { title: 'Get unstuck', description: 'Answers to the most common questions.', slug: 'faq' },
+  { title: 'Understand your data', description: 'What leaves your device and what stays.', slug: 'privacy' },
+];
+---
+<DocsLayout title="A little guidance. A lot of flow." description="Everything you need to install Bunny, get a key, and make it yours.">
+  <aside class="callout"><h2>New to API keys? Start here.</h2><p>You don’t need to code. Our guides walk through each click, from creating a key to speaking your first sentence.</p></aside>
+  <div class="guide-list">{guides.map((guide, index) => <a href={docUrl(guide.slug)}><span class="guide-number">0{index + 1}</span><div><h2>{guide.title}</h2><p>{guide.description}</p></div><Icon name="arrow" size={19} /></a>)}</div>
+  <section class="project-resources"><h2>For the curious and the contributors.</h2><div class="reference-links"><a class="text-link" href={docUrl('architecture')}>Architecture <Icon name="arrow" size={16} /></a><a class="text-link" href={docUrl('contributing')}>Contributing <Icon name="arrow" size={16} /></a><a class="text-link" href={docUrl('releases')}>Release notes <Icon name="arrow" size={16} /></a></div></section>
+</DocsLayout>

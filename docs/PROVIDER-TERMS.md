@@ -12,8 +12,6 @@ Google's [Gemini terms](https://ai.google.dev/gemini-api/terms) currently requir
 - Professional/business development use; the terms exclude consumer use.
 - Supported-region access. API clients made available to users in the EEA, Switzerland or UK must use Paid Services.
 
-**Maintainer release question:** applicability of the consumer-use and audience restrictions to a broadly distributed personal dictation app has not been resolved with Google. Check this before promoting a general consumer Gemini rollout. A disclaimer or text-only guide does not settle that issue.
-
 For Google's unpaid-service data practices, see [audio privacy](PRIVACY.md).
 
 ## OpenAI

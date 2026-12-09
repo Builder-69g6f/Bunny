@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+public/bunny-logo.png
+public/images/
+public/licenses/
+public/bunny-logo-96.webp
+public/favicon.png
+
+motion-study/
+audit-reports/
+public/bunny-logo-48.webp
+public/bunny-logo-192.webp
+
+# Local research, historical audits and implementation context.
+/local-context/

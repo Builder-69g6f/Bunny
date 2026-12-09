@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageUrl, docUrl } from '../lib/site';
+---
+<BaseLayout title="Page not found" noindex><main id="main" class="error-main"><span class="eyebrow">404 / A little off the path</span><h1>Let’s get you back to your flow.</h1><p>That page isn’t here. The documentation can help you find setup instructions, answers, and the latest download.</p><div class="final-actions"><a class="btn btn-primary" href={pageUrl()}>Back to Bunny</a><a class="btn btn-secondary" href={docUrl()}>Open the docs</a></div></main></BaseLayout>

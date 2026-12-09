@@ -1,0 +1,35 @@
+---
+import { ClientRouter } from 'astro:transitions';
+
+import latinFontUrl from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { assetUrl } from '../lib/site';
+import { getPageMetadata, structuredData, serializeStructuredData } from '../lib/seo';
+interface Props { title?: string; description?: string; docs?: boolean; noindex?: boolean; }
+const { title, description, docs = false, noindex = false } = Astro.props;
+const metadata = getPageMetadata(Astro.url.pathname, title, description);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(assetUrl('bunny-logo.png'), Astro.site);
+const graph = noindex ? undefined : structuredData(Astro.site!, Astro.url.pathname, metadata);
+---
+<!doctype html>
+<html lang="en" data-theme="dark" data-layout={docs ? 'docs' : 'landing'} transition:name="root" transition:animate="none">
+  <head>
+    <ClientRouter fallback="swap" />
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metadata.title}</title><meta name="description" content={metadata.description} /><link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="color-scheme" content="dark light" /><meta name="theme-color" content="#101414" data-theme-color />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Bunny" />
+    <meta property="og:title" content={metadata.title} /><meta property="og:description" content={metadata.description} /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} /><meta property="og:image:width" content="1254" /><meta property="og:image:height" content="1254" /><meta property="og:image:type" content="image/png" /><meta property="og:image:alt" content="Bunny’s blue and mint rabbit mascot" />
+    <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={metadata.title} /><meta name="twitter:description" content={metadata.description} /><meta name="twitter:image" content={socialImage} /><meta name="twitter:image:alt" content="Bunny’s blue and mint rabbit mascot" />
+    <link rel="icon" type="image/png" href={assetUrl('favicon.png')} />
+    <link rel="preload" href={latinFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    {graph && <script type="application/ld+json" is:inline set:html={serializeStructuredData(graph)} />}
+    <script is:inline>if(!document.documentElement.dataset.themeInitialized){try{document.documentElement.dataset.theme=localStorage.getItem('bunny-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}document.documentElement.dataset.themeInitialized='true'}</script>
+  </head>
+  <body><a class="skip-link" href="#main">Skip to content</a><Header docs={docs} /><slot /><Footer /><script>import '../scripts/site';</script></body>
+</html>

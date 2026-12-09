@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { docUrl, navigation } from '../lib/site';
+import { getBreadcrumbs } from '../lib/seo';
+import type { Heading } from '../lib/documents';
+import Icon from '../components/Icon.astro';
+interface Props { title: string; description: string; slug?: string; headings?: Heading[]; sourceUrl?: string; }
+const { title, description, slug = '', headings = [], sourceUrl } = Astro.props;
+const mainHeadings = headings.filter(h => h.depth === 2);
+const toc = (mainHeadings.length ? mainHeadings : headings).slice(0, 9);
+const breadcrumbs = getBreadcrumbs(Astro.url.pathname);
+---
+<BaseLayout title={slug === '' ? 'Documentation' : title} description={description} docs>
+  <main id="main" class="docs-shell" data-sidebar="expanded">
+    <aside id="docs-sidebar" transition:persist="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-title">Docs</div>
+      <nav>{navigation.map(group => <details class="sidebar-group" open={group.items.some(item => item.slug === slug || (item.slug === 'releases' && slug.startsWith('releases/')))}>
+        <summary><h2>{group.title}</h2><Icon name="chevron" size={15} /></summary>
+        <ul>{group.items.map(item => <li><a href={docUrl(item.slug)} class:list={{ selected: item.slug === slug }} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</a></li>)}</ul>
+      </details>)}</nav>
+    </aside>
+    <div class="docs-workspace">
+      <div class="docs-toolbar">
+        <span class="sidebar-toggle-slot"><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="docs-sidebar" aria-expanded="true" aria-label="Hide documentation sidebar" title="Hide documentation sidebar" hidden><Icon name="sidebar" size={19} /></button></span>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol>{breadcrumbs.map((crumb, index) => <li>{index > 0 && <Icon name="chevron-right" size={13} />}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.path}>{crumb.name}</a>}</li>)}</ol></nav>
+      </div>
+      <div class="docs-reading-layout">
+        <div class="docs-body">
+          <header class="doc-heading"><h1>{title}</h1><p>{description}</p></header>
+          <div class="doc-content"><slot /></div>
+          {sourceUrl && <a target="_blank" rel="noopener noreferrer" class="source-link" href={sourceUrl}>Read the Markdown source <Icon name="external" size={13} /></a>}
+        </div>
+        {toc.length > 0 && <aside class="doc-toc" aria-label="On this page"><h2>On this page</h2><nav>{toc.map(heading => <a href={'#' + heading.id} data-toc-link>{heading.text}</a>)}</nav></aside>}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

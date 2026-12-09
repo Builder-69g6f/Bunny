@@ -1,0 +1,12 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getDocuments, renderDocument, type DocumentDefinition } from '../../lib/documents';
+import { REPOSITORY } from '../../lib/site';
+export function getStaticPaths() { return getDocuments().map(document => ({ params: { slug: document.slug }, props: { document } })); }
+interface Props { document: DocumentDefinition; }
+const document = renderDocument(Astro.props.document);
+const sourceUrl = document.source === 'README.md' ? undefined : REPOSITORY + '/blob/main/' + document.source;
+---
+<DocsLayout title={document.title} description={document.description} slug={document.slug} headings={document.headings} sourceUrl={sourceUrl}>
+  <article class="prose" set:html={document.html} />
+</DocsLayout>

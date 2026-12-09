@@ -1,0 +1,19 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { renderReadmeSection } from '../../lib/documents';
+const content = renderReadmeSection('A few useful controls');
+const keys = [
+  ['Hold Right Ctrl', 'Record while held; release to finish.'],
+  ['Double-tap your shortcut', 'Start longer dictation; tap once to finish.'],
+  ['Esc', 'Cancel the current session.'],
+  ['Ctrl + B + comma', 'Bring Settings forward, or hide it when already in front.'],
+  ['Ctrl + Q', 'Quit when Bunny’s controls are active.'],
+];
+const verbalStart = content.html.indexOf('<h3');
+const verbal = (verbalStart < 0 ? content.html : content.html.slice(verbalStart)).replace(/^<h3[^>]*>.*?<\/h3>\s*/s, '');
+---
+<DocsLayout title="A few words. More control." description="Keyboard shortcuts and spoken cues for shaping your text." slug="dictation-toolkit" headings={[{ id: 'keyboard-controls', text: 'At your fingertips', depth: 2 }, { id: 'verbal-formatting-commands', text: 'Spoken commands', depth: 2 }]}>
+  <h2 class="toolkit-intro" id="keyboard-controls">At your fingertips</h2><p class="mt-4 text-muted">Right Ctrl is the default. Change your dictation key in Bunny Settings.</p>
+  <div class="keyboard-table">{keys.map(([key, action]) => <div class="keyboard-row"><kbd>{key}</kbd><p>{action}</p></div>)}</div>
+  <section class="toolkit-voice" id="verbal-formatting-commands"><h2 class="toolkit-intro">Say the shape of your thoughts.</h2><div class="prose mt-6" set:html={verbal} /></section>
+</DocsLayout>

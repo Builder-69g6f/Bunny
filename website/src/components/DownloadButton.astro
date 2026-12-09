@@ -1,0 +1,9 @@
+---
+import { release } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { label?: string; compact?: boolean; class?: string; }
+const { label = 'Download for Windows', compact = false, class: className = '' } = Astro.props;
+---
+<a href={release.installerUrl} class:list={['btn btn-primary', { 'btn-compact': compact }, className]} download data-installer-download>
+  <span>{label}</span><Icon name="download" size={18} />
+</a>

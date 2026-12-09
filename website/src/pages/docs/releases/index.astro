@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import DownloadButton from '../../../components/DownloadButton.astro';
+import Icon from '../../../components/Icon.astro';
+import { getReleaseDocuments } from '../../../lib/documents';
+import { docUrl } from '../../../lib/site';
+const summaries: Record<string, string> = {
+  '1.0.10': 'Clarified privacy claims about cleanup, clipboard restoration, key protection and password-field detection.',
+  '1.0.9': 'History off by default for new profiles, prominent privacy links, and consistent recovery guidance.',
+  '1.0.8': 'Dictation Toolkit, an in-app FAQ, documentation improvements, and source cleanup.',
+  '1.0.7': 'Clipboard fallback when the field changes, and Settings redraw fixes after window changes.',
+  '1.0.6': 'A notification when output is copied, and Right Ctrl as the new-profile shortcut.',
+  '1.0.5': 'A notification when every API provider fails.',
+  '1.0.4': 'Maximized Settings by default and personal/production shortcut coexistence.',
+  '1.0.3': 'Clipboard layout preservation, foreground-aware Settings shortcuts, and two-stage dictation.',
+  '1.0.2': 'Provider fallback without cooldown, a simpler About page, and uninstall cleanup.',
+};
+const documents = getReleaseDocuments();
+---
+<DocsLayout title="The small changes add up." description="Versioned updates, newest first. Read the details before updating." slug="releases">
+  <div class="release-list">{documents.map(document => { const version = document.slug.split('/')[1]; return <article><span class="badge">{version}</span><h2>Bunny {version}</h2><p>{summaries[version] ?? document.description}</p><a class="text-link" href={docUrl(document.slug)}>Read {version} notes <Icon name="arrow" size={16} /></a></article>; })}</div><DownloadButton label="Get the latest Bunny" />
+</DocsLayout>

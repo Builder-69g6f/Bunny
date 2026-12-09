@@ -1,0 +1,14 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import Icon from '../../components/Icon.astro';
+import { release, assetUrl, docUrl, REPOSITORY } from '../../lib/site';
+---
+<DocsLayout title="Make room for your voice." description="The Windows app, ready for your own API key." slug="download" headings={[{ id: 'before-installing', text: 'Before installing', depth: 2 }, { id: 'verify-download', text: 'Verify your download', depth: 2 }, { id: 'updating', text: 'Already using Bunny?', depth: 2 }]}>
+  <section class="release-card" aria-label="Current Bunny release"><div class="release-brand"><img src={assetUrl('bunny-logo-192.webp')} srcset={assetUrl('bunny-logo-96.webp') + ' 96w, ' + assetUrl('bunny-logo-192.webp') + ' 192w'} sizes="64px" width="64" height="64" alt="" /><div><h2>Bunny for Windows</h2><p>Version {release.version} · x64 · MIT license</p></div></div><div class="release-actions"><DownloadButton label="Download installer" /><a target="_blank" rel="noopener noreferrer" class="text-link" href={REPOSITORY + '/releases'}>All releases <Icon name="external" size={14} /></a></div><p class="release-requirements">Windows 10 (version 2004+) or Windows 11, x64<br />Microphone, internet and a Gemini or OpenAI API key<br />No Python, code editor or .NET SDK required.</p></section>
+  <div class="download-details">
+    <section><h2 id="before-installing">Before you run the installer</h2><p>The current installer is unsigned. Windows may show a warning. Check that the file came from Bunny’s official GitHub release. Do not disable Windows security protections to install it.</p></section>
+    <section><h2 id="verify-download">What is the SHA256 file?</h2><p>It lets you compare your downloaded installer’s checksum with the published checksum. A match helps verify download integrity. It does not replace a trusted publisher signature.</p>{release.checksumUrl && <a class="text-link mt-4" href={release.checksumUrl} download>Download SHA256 checksum <Icon name="download" size={15} /></a>}{release.sha256 && <code class="checksum-value">{release.sha256}</code>}</section>
+    <section><h2 id="updating">Already using Bunny?</h2><p>Open Settings → About to check for updates. Read the latest release notes before updating. Your explicit saved preferences are preserved. API-provider costs and terms remain separate.</p></section>
+  </div><div class="reference-links mt-10"><a class="text-link" href={docUrl('get-started')}>Continue to setup <Icon name="arrow" size={17} /></a><a class="text-link" href={docUrl('releases')}>Read release notes <Icon name="arrow" size={17} /></a></div>
+</DocsLayout>

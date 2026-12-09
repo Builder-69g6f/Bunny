@@ -16,7 +16,7 @@ internal static class Program
             try
             {
                 if (arguments.Contains("--documentation-screenshots"))
-                { await DocumentationScreenshots.RunAsync(); result = 0; return; }
+                { await DocumentationScreenshots.RunAsync(); await DocumentationScreenshots.RunAsync(AppTheme.Light); result = 0; return; }
                 if (arguments.Contains("--settings-shortcut-smoke"))
                 { SettingsShortcutChecks.Run(); result = 0; return; }
                 if (arguments.Contains("--clipboard-smoke"))

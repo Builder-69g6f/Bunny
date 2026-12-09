@@ -1,0 +1,13 @@
+---
+import { pageUrl, docUrl, assetUrl, REPOSITORY } from '../lib/site';
+import Icon from './Icon.astro';
+const groups = [
+  { title: 'Product', links: [{ label: 'Download', href: docUrl('download') }, { label: 'Release notes', href: docUrl('releases') }, { label: 'GitHub', href: REPOSITORY }] },
+  { title: 'Help', links: [{ label: 'Get started', href: docUrl('get-started') }, { label: 'Dictation Toolkit', href: docUrl('dictation-toolkit') }, { label: 'FAQ', href: docUrl('faq') }] },
+  { title: 'More', links: [{ label: 'Privacy', href: docUrl('privacy') }, { label: 'Provider terms', href: docUrl('provider-terms') }, { label: 'Contribute', href: docUrl('contributing') }] },
+];
+---
+<footer transition:persist="site-footer" class="site-footer" aria-label="Website footer"><div class="footer-inner">
+  <div class="footer-brand"><a class="brand" href={pageUrl()}><img src={assetUrl('bunny-logo-96.webp')} srcset={assetUrl('bunny-logo-48.webp') + ' 48w, ' + assetUrl('bunny-logo-96.webp') + ' 96w'} sizes="42px" width="36" height="36" alt="" /><span>Bunny</span></a><p>A little less typing. A little more flow.</p><p class="footer-legal">Free and open source · MIT license<br />Independent of Google and OpenAI.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation">{groups.map(group => <div><h2>{group.title}</h2><ul>{group.links.map(link => <li><a target={link.href === REPOSITORY ? '_blank' : undefined} rel={link.href === REPOSITORY ? 'noopener noreferrer' : undefined} href={link.href}>{link.label}{link.href === REPOSITORY && <Icon name="external" size={12} />}</a></li>)}</ul></div>)}</nav>
+</div></footer>

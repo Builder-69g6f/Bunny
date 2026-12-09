@@ -11,21 +11,21 @@ namespace Bunny.WindowsChecks;
 internal static class FrontendChecks
 {
     // Render isolated components using fake SettingsChecks data, never the user's desktop or keys.
-    public static void RenderSettings(SettingsWindow window, string theme = "dark")
+    public static void RenderSettings(SettingsWindow window, string theme = "dark", double pixelScale = 1)
     {
         var sidebar = (ListBox)window.FindName("Sidebar");
         for (var index = 0; index < sidebar.Items.Count; index++)
         {
             sidebar.SelectedIndex = index;
-            Render((FrameworkElement)window.Content, 1040, 720, $"{theme}-settings-{index}");
+            Render((FrameworkElement)window.Content, 1040, 720, $"{theme}-settings-{index}", pixelScale);
             if (index == 6)
             {
                 var scroller = (ScrollViewer)window.FindName("SettingsScroller");
-                Render((FrameworkElement)window.Content, 820, 560, $"{theme}-voice-compact");
+                Render((FrameworkElement)window.Content, 820, 560, $"{theme}-voice-compact", pixelScale);
                 scroller.ScrollToVerticalOffset(650);
-                Render((FrameworkElement)window.Content, 1040, 720, $"{theme}-voice-commands");
+                Render((FrameworkElement)window.Content, 1040, 720, $"{theme}-voice-commands", pixelScale);
                 scroller.ScrollToBottom();
-                Render((FrameworkElement)window.Content, 820, 560, $"{theme}-voice-example-compact");
+                Render((FrameworkElement)window.Content, 820, 560, $"{theme}-voice-example-compact", pixelScale);
                 scroller.ScrollToTop();
             }
         }
@@ -39,9 +39,27 @@ internal static class FrontendChecks
         }
         if (((PasswordBox)window.FindName("GeminiApiKeyInput")).ActualHeight is not (>= 30 and <= 50))
             throw new InvalidOperationException("Credential field geometry is clipped.");
-        Render((FrameworkElement)window.Content, 820, 560, $"{theme}-settings-compact");
+        Render((FrameworkElement)window.Content, 820, 560, $"{theme}-settings-compact", pixelScale);
         sidebar.SelectedIndex = 0;
-        Render((FrameworkElement)window.Content, 1600, 900, $"{theme}-settings-large");
+        Render((FrameworkElement)window.Content, 1600, 900, $"{theme}-settings-large", pixelScale);
+    }
+
+    public static void RenderWebsiteSettings(SettingsWindow window, string prefix, double pixelScale)
+    {
+        var sidebar = (ListBox)window.FindName("Sidebar");
+        foreach (var index in new[] { 2, 4, 6 })
+        {
+            sidebar.SelectedIndex = index;
+            var scroller = (ScrollViewer)window.FindName("SettingsScroller");
+            scroller.ScrollToTop();
+            Render((FrameworkElement)window.Content, 1040, 720, $"{prefix}-settings-{index}", pixelScale);
+            if (index == 6)
+            {
+                scroller.ScrollToVerticalOffset(650);
+                Render((FrameworkElement)window.Content, 1040, 720, $"{prefix}-voice-commands", pixelScale);
+                scroller.ScrollToTop();
+            }
+        }
     }
 
     public static void CheckOverlay(string theme = "dark")
@@ -175,7 +193,7 @@ internal static class FrontendChecks
         return 0.2126 * Linear(color.R) + 0.7152 * Linear(color.G) + 0.0722 * Linear(color.B);
     }
 
-    private static void Render(FrameworkElement content, int width, int height, string name)
+    private static void Render(FrameworkElement content, int width, int height, string name, double pixelScale = 1)
     {
         // Resize the isolated native Settings window too; otherwise its old client
         // size can override content arrangement and make compact captures crops.
@@ -189,7 +207,8 @@ internal static class FrontendChecks
         content.Measure(new Size(width, height));
         content.Arrange(new Rect(0, 0, width, height));
         content.UpdateLayout();
-        var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        // Render vector UI at the requested pixel density without changing its DIP layout.
+        var bitmap = new RenderTargetBitmap((int)Math.Round(width * pixelScale), (int)Math.Round(height * pixelScale), 96 * pixelScale, 96 * pixelScale, PixelFormats.Pbgra32);
         bitmap.Render(content);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));

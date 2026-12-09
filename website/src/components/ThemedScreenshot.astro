@@ -1,0 +1,10 @@
+---
+import { lightScreenshotUrl, responsiveScreenshotSources } from '../lib/screenshots';
+interface Props { src:string; alt:string; width:number; height:number; class?:string; }
+const {src,alt,width,height,class:className}=Astro.props;
+const light=lightScreenshotUrl(src);
+---
+<picture class="themed-screenshot">
+  <img data-theme-image="dark" class={className} src={src} srcset={responsiveScreenshotSources(src)} sizes="auto, (max-width: 600px) calc(100vw - 48px), 1040px" alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  {light && <img data-theme-image="light" class={className} src={light} srcset={responsiveScreenshotSources(light)} sizes="auto, (max-width: 600px) calc(100vw - 48px), 1040px" alt={alt} width={width} height={height} loading="lazy" decoding="async" />}
+</picture>

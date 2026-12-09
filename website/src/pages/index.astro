@@ -1,0 +1,56 @@
+---
+import ThemedScreenshot from '../components/ThemedScreenshot.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Icon from '../components/Icon.astro';
+import { assetUrl, docUrl } from '../lib/site';
+const features = [
+  { title: 'Speak, don’t type.', description: 'Messages, notes, emails and search queries, without breaking your train of thought.' },
+  { title: 'Keep your language.', description: 'English and Roman-script Hinglish, with your wording kept at the center.' },
+  { title: 'Give thoughts some shape.', description: 'Punctuation, line breaks and lists, with spoken formatting commands.' },
+];
+const steps = [
+  { title: 'Install Bunny', description: 'Download the Windows installer.' },
+  { title: 'Add your API key', description: 'Choose Gemini or OpenAI.' },
+  { title: 'Say your first sentence', description: 'Click a field and hold your shortcut.' },
+];
+const bars = [7, 14, 23, 13, 28, 18, 10, 20, 8];
+---
+<BaseLayout>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="badge">For Windows · Free & open source</span>
+      <h1 id="hero-title">Your voice.<br />A little more<span class="hidden sm:inline"> </span><br class="sm:hidden" />flow.</h1>
+      <p class="hero-description">Speak naturally. Bunny turns your words into clean text,<br class="hidden md:block" /> right where you were typing.</p>
+      <div class="hero-actions"><DownloadButton /><a href={docUrl('get-started')} class="btn btn-secondary">Set up your API key <Icon name="arrow" size={18} /></a></div>
+      <p class="requirements">Windows 10 / 11 · x64 · Bring your own Gemini or OpenAI key</p>
+      <figure class="demo-wrap" aria-label="Illustration of Bunny dictating a message. This preview does not access your microphone.">
+        <div class="demo-window">
+          <div class="demo-topbar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><p>A little less typing</p></div>
+          <p class="demo-message-label">Message</p><p class="demo-message">Hey, here’s the plan for today.</p>
+          <ol class="demo-list"><li>Review the design.</li><li>Send the notes.</li><li>Leave a little room for a good idea.</li></ol>
+          <div class="demo-overlay"><img src={assetUrl('bunny-logo-96.webp')} srcset={assetUrl('bunny-logo-48.webp') + ' 48w, ' + assetUrl('bunny-logo-96.webp') + ' 96w'} sizes="42px" width="42" height="42" alt="" /><span class="demo-overlay-label" data-demo-label>Listening</span><div class="waveform" data-waveform aria-hidden="true">{bars.map((height, index) => <span style={'--bar-height:' + height + 'px;--bar-delay:' + (-index * .14) + 's'}></span>)}</div><button class="demo-stop" type="button" data-demo-toggle aria-label="Pause waveform preview" aria-pressed="true"><span class="demo-stop-icon"><Icon name="stop" size={14} /></span><span class="demo-play-icon"><Icon name="play" size={16} /></span></button></div>
+        </div>
+        <figcaption class="demo-caption">Hold your shortcut. Speak. Release. Back to your day.</figcaption>
+      </figure>
+    </section>
+    <div class="home-container">
+      <section class="home-section feature-section" id="features" aria-labelledby="features-title">
+        <div class="section-heading"><p class="eyebrow">Made for your everyday</p><h2 id="features-title">Less typing. Still your words.</h2><p>For the quick reply, the long thought, and everything in between.</p></div>
+        <div class="feature-grid grid gap-4 md:grid-cols-3">{features.map((feature, index) => <article class="feature-card"><p class="feature-number">0{index + 1}</p><h3>{feature.title}</h3><p>{feature.description}</p></article>)}</div>
+      </section>
+      <section class="home-section hidden md:block" aria-labelledby="workflow-title">
+        <div class="section-heading"><p class="eyebrow">One small shortcut</p><h2 id="workflow-title">Out of your way. There when you need it.</h2><p>A small overlay, a familiar Settings app, and controls that fit your workflow.</p></div>
+        <div class="workflow-grid"><div class="workflow-copy"><kbd class="shortcut-key">Right Ctrl</kbd><h3>Hold to talk. Release to finish.</h3><p>Or double-tap for longer dictation.<br />Choose your own key, microphone and theme.</p><a class="text-link" href={docUrl('dictation-toolkit')}>Explore the Dictation Toolkit <Icon name="arrow" size={17} /></a></div><figure class="settings-shot"><a href={assetUrl('images/bunny-keyboard.png')} target="_blank" rel="noopener noreferrer"><ThemedScreenshot class="app-screenshot" src={assetUrl('images/bunny-keyboard.png')} width={1040} height={720} alt="Bunny Keyboard settings showing Right Ctrl and the Change shortcut button" /><span class="settings-shot-caption">Keyboard settings <span aria-hidden="true">·</span> Open full size <Icon name="external" size={13} /><span class="sr-only"> (opens in a new tab)</span></span></a></figure></div>
+      </section>
+      <section class="home-section start-section" aria-labelledby="start-title">
+        <div class="section-heading"><p class="eyebrow">A simple start</p><h2 id="start-title"><span class="hidden sm:inline">Your key. Your choice.</span><span class="sm:hidden">A simple start.</span></h2><p>Install Bunny, add an API key, and make your first dictation.</p></div>
+        <div class="start-steps grid gap-9 md:grid-cols-3">{steps.map((step, index) => <div class="start-step"><span aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></div>)}</div>
+        <figure class="settings-shot"><a href={assetUrl('images/bunny-api-keys.png')} target="_blank" rel="noopener noreferrer"><ThemedScreenshot class="app-screenshot" src={assetUrl('images/bunny-api-keys.png')} width={1040} height={720} alt="Bunny API keys settings with empty Gemini and OpenAI key fields and the preferred provider option" /><span class="settings-shot-caption">API key settings <span aria-hidden="true">·</span> Open full size <Icon name="external" size={13} /><span class="sr-only"> (opens in a new tab)</span></span></a></figure>
+        <div class="start-guide-button"><a href={docUrl('get-started')} class="btn btn-secondary">Walk me through setup <Icon name="arrow" size={18} /></a></div>
+      </section>
+      <aside class="cost-note" aria-labelledby="cost-note-title"><h3 id="cost-note-title">Bunny is free. Provider usage is separate.</h3><p>Gemini may offer limited free quota for eligible accounts and regions. OpenAI API usage is paid. Your audio goes to your chosen provider. Read the <a href={docUrl('get-started')}>setup</a> and <a href={docUrl('privacy')}>privacy</a> guides before you begin.</p></aside>
+      <section class="final-cta" aria-labelledby="final-cta-title"><h2 id="final-cta-title">A thought worth keeping? Just say it.</h2><div class="final-actions"><DownloadButton label="Download Bunny" /><a class="text-link" href={docUrl()}>Read the docs <Icon name="arrow" size={17} /></a></div></section>
+    </div>
+  </main>
+</BaseLayout>

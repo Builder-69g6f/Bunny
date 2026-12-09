@@ -1,0 +1,238 @@
+{
+  "bunny-logo-192.webp": {
+    "width": 192,
+    "height": 192
+  },
+  "bunny-logo-48.webp": {
+    "width": 48,
+    "height": 48
+  },
+  "bunny-logo-96.webp": {
+    "width": 96,
+    "height": 96
+  },
+  "bunny-logo.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "favicon.png": {
+    "width": 32,
+    "height": 32
+  },
+  "bunny-api-keys-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-api-keys-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-api-keys-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-api-keys-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-api-keys-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-api-keys-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-api-keys-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-api-keys-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-api-keys-light-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-api-keys-light-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-api-keys-light-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-api-keys-light-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-api-keys-light-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-api-keys-light-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-api-keys-light-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-api-keys-light-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-api-keys-light.png": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-api-keys.png": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-dictation-toolkit-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-dictation-toolkit-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-dictation-toolkit-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-dictation-toolkit-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-dictation-toolkit-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-dictation-toolkit-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-dictation-toolkit-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-dictation-toolkit-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-dictation-toolkit-light-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-dictation-toolkit-light-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-dictation-toolkit-light-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-dictation-toolkit-light-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-dictation-toolkit-light-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-dictation-toolkit-light-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-dictation-toolkit-light-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-dictation-toolkit-light-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-dictation-toolkit-light.png": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-dictation-toolkit.png": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-keyboard-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-keyboard-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-keyboard-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-keyboard-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-keyboard-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-keyboard-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-keyboard-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-keyboard-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-keyboard-light-1040.webp": {
+    "width": 1040,
+    "height": 720
+  },
+  "bunny-keyboard-light-1300.webp": {
+    "width": 1300,
+    "height": 900
+  },
+  "bunny-keyboard-light-1560.webp": {
+    "width": 1560,
+    "height": 1080
+  },
+  "bunny-keyboard-light-1820.webp": {
+    "width": 1820,
+    "height": 1260
+  },
+  "bunny-keyboard-light-2080.webp": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-keyboard-light-480.webp": {
+    "width": 480,
+    "height": 332
+  },
+  "bunny-keyboard-light-640.webp": {
+    "width": 640,
+    "height": 443
+  },
+  "bunny-keyboard-light-832.webp": {
+    "width": 832,
+    "height": 576
+  },
+  "bunny-keyboard-light.png": {
+    "width": 2080,
+    "height": 1440
+  },
+  "bunny-keyboard.png": {
+    "width": 2080,
+    "height": 1440
+  }
+}

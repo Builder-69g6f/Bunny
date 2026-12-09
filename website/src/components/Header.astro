@@ -1,0 +1,25 @@
+---
+import { pageUrl, docUrl, assetUrl, navigation, REPOSITORY } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+import DownloadButton from './DownloadButton.astro';
+import Icon from './Icon.astro';
+interface Props { docs?: boolean; }
+const { docs = false } = Astro.props;
+---
+<header class="site-header" transition:persist="site-header">
+  <div class="header-inner">
+    <a class="brand" href={pageUrl()} aria-label="Bunny home"><img src={assetUrl('bunny-logo-96.webp')} srcset={assetUrl('bunny-logo-48.webp') + ' 48w, ' + assetUrl('bunny-logo-96.webp') + ' 96w'} sizes="42px" width="40" height="40" alt="" fetchpriority="high" /><span>Bunny</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href={pageUrl() + '#features'}>Features</a>
+      <a data-docs-link href={docUrl()} class:list={{ active: docs }} aria-current={docs ? 'true' : undefined}>Docs</a>
+      <a href={docUrl('faq')}>FAQ</a>
+      <a target="_blank" rel="noopener noreferrer" href={REPOSITORY} class="inline-flex items-center gap-1.5">GitHub<Icon name="external" size={13} /></a>
+    </nav>
+    <div class="header-actions"><ThemeToggle /><DownloadButton label="Download" compact class="header-download" /><button class="menu-trigger" data-menu-open type="button" aria-label="Open navigation menu" aria-haspopup="dialog"><span>Menu</span><Icon name="menu" size={17} /></button></div>
+  </div>
+</header>
+<dialog class="mobile-menu" data-mobile-menu aria-label="Website navigation">
+  <div class="mobile-menu-header"><a class="brand" href={pageUrl()}><img src={assetUrl('bunny-logo-96.webp')} srcset={assetUrl('bunny-logo-48.webp') + ' 48w, ' + assetUrl('bunny-logo-96.webp') + ' 96w'} sizes="42px" width="36" height="36" alt="" /><span>Bunny</span></a><button type="button" class="icon-button" data-menu-close aria-label="Close navigation menu"><Icon name="close" size={22} /></button></div>
+  <nav aria-label="Mobile navigation"><a href={pageUrl()} class="mobile-home-link">Home</a>{navigation.map(group => <div class="mobile-nav-group"><h2>{group.title}</h2>{group.items.map(item => <a href={docUrl(item.slug)}>{item.title}</a>)}</div>)}<a target="_blank" rel="noopener noreferrer" href={REPOSITORY} class="mobile-github">GitHub <Icon name="external" size={15} /></a></nav>
+  <DownloadButton />
+</dialog>
